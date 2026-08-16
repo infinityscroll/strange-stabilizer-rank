@@ -1,0 +1,15 @@
+{
+  "n": 2,
+  "hilbert_dimension": 9,
+  "real_rank": 18,
+  "stabilizer_ray_count": 360,
+  "counts_by_support_dimension": {
+    "0": 9,
+    "1": 108,
+    "2": 243
+  },
+  "generator_column_count_including_omega": 720,
+  "target_physical_squared_norm": 9,
+  "target_embedded_squared_norm": 18,
+  "hnf_determinant_abs": 177147
+}

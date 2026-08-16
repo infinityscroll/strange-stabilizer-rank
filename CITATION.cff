@@ -4,13 +4,13 @@ message: >-
   repository. Priority is provisional pending expert review.
 type: software
 title: >-
-  Exact even-copy stabilizer fidelity and a qutrit Strange-state rank lower
-  bound
+  Exact stabilizer fidelity and a linear-over-log rank lower bound for the
+  qutrit Strange state
 authors:
   - family-names: Prajapati
     given-names: Jitendra
     affiliation: Indian Institute of Technology Madras
-version: 0.1.0
+version: 0.2.0
 date-released: "2026-08-16"
 url: "https://github.com/infinityscroll/strange-stabilizer-rank"
 keywords:
@@ -23,6 +23,7 @@ keywords:
 abstract: >-
   Proves exact stabilizer fidelity 3^(-m) and exact stabilizer extent 3^m for
   2m copies of the qutrit Strange state, and derives an apparently first
-  asymptotic exact stabilizer-rank lower bound Omega(log m / log log m).
-  Includes independent exact replay programs and a provisional priority
-  audit.
+  all-copy asymptotic exact stabilizer-rank lower bound
+  Omega(t / log t), with lower-bound leading constant log(3)/2.
+  Includes independent replay and artifact-integrity audit programs, optional
+  exact finite-lattice replays, and a provisional priority audit.

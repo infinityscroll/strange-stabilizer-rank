@@ -1,0 +1,12 @@
+{
+  "basis": "wall_lattice/certificates/qutrit_orbit_lattice_n1.embedded.txt",
+  "basis_sha256": "4da8d34c496fe3997631fb82c256f4a03b67e5e09f57b4644c53498b98602f5a",
+  "rank": 6,
+  "ambient_dimension": 9,
+  "bound_squared_norm_inclusive": 5,
+  "qfminim_vector_count": 0,
+  "no_nonzero_vector_through_bound": true,
+  "elapsed_seconds": 0.03996396064758301,
+  "pari_stdout": "QFMINIM_RESULT=[0, 5.000000000000000000, [;]]",
+  "pari_stderr": ""
+}

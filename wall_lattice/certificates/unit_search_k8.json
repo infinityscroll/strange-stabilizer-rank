@@ -1,0 +1,130 @@
+{
+  "n": 3,
+  "ray_count": 30240,
+  "target_embedded_norm_sq": 54,
+  "searched_k": [
+    8
+  ],
+  "total_random_samples": 78643200,
+  "distinct_ray_combinations": true,
+  "unit_coefficients": true,
+  "short_vector_found": false,
+  "best": {
+    "k": 8,
+    "indices": [
+      20251,
+      21158,
+      10918,
+      7825,
+      14989,
+      11665,
+      1561,
+      7356
+    ],
+    "unit_indices": [
+      4,
+      3,
+      3,
+      0,
+      0,
+      2,
+      1,
+      5
+    ],
+    "units_as_a_b": [
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "exact_embedded_norm_sq": 126,
+    "normalized_physical_norm_sq": 2.3333333333333335,
+    "exact_sum_a_b": [
+      -1,
+      0,
+      0,
+      -1,
+      0,
+      2,
+      0,
+      -1,
+      0,
+      2,
+      -1,
+      0,
+      1,
+      -2,
+      0,
+      -1,
+      -2,
+      -2,
+      -1,
+      0,
+      -1,
+      0,
+      1,
+      1,
+      2,
+      3,
+      1,
+      1,
+      -1,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0,
+      2,
+      1,
+      1,
+      0,
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      1,
+      1,
+      -2,
+      -2,
+      -1,
+      0,
+      -1,
+      0,
+      -2,
+      -2
+    ],
+    "sample_number": 3670016
+  },
+  "elapsed_seconds": 2.5553228855133057,
+  "status": "falsification search only; no-short-vector is not a proof"
+}

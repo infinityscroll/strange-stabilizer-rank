@@ -2,3 +2,10 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .venv/
+tmp/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf

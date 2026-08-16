@@ -1,0 +1,5 @@
+{"rank": 54, "ambient_dimension": 81, "target_norm_sq": 54}
+{"stage": "input", "shortest_row_norm_sq": 54}
+{"stage": "lll", "shortest_row_norm_sq": 54}
+{"stage": "svp-proved", "norm_sq": 54}
+{"basis": "/tmp/qutrit_n3_bkz40.basis.txt", "basis_sha256": "b1b7f5012a186c5421902cae16dc69b481a3a70ffaf2faac883cb033fc0c9eb5", "elapsed_seconds": 163.51561880111694, "best_norm_sq": 54, "target_norm_sq": 54, "below_target": false, "svp_method": "proved", "svp_proved_norm_sq": 54, "best_vector": [6, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}

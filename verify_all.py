@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run every independent replay bundled with this repository."""
+"""Run the dependency-light replay and artifact-integrity audit suite."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ SCRIPTS = (
     ROOT / "verify" / "verify_qutrit_gram_integrality.py",
     ROOT / "verify" / "verify_qutrit_stabilizer_gram_bound.py",
     ROOT / "audits" / "audit_strange_gram_rank.py",
+    ROOT / "audits" / "audit_wall_minkowski_rank.py",
 )
 
 
@@ -22,7 +23,7 @@ def main() -> None:
     for script in SCRIPTS:
         print(f"\n=== {script.relative_to(ROOT)} ===", flush=True)
         subprocess.run([sys.executable, str(script)], check=True)
-    print("\nPASS all independent replays", flush=True)
+    print("\nPASS dependency-light verification suite", flush=True)
 
 
 if __name__ == "__main__":

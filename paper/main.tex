@@ -1,0 +1,1129 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,
+  urlcolor=blue]{hyperref}
+
+\hypersetup{
+  pdftitle={Exact Stabilizer Fidelity and a Linear-over-Log Rank Lower Bound for the Qutrit Strange State},
+  pdfauthor={Jitendra Prajapati}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\STAB}{\mathrm{STAB}}
+\newcommand{\Fstab}{F_{\mathrm{stab}}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\,|\,#2\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\!\langle #1\rvert}
+\newcommand{\id}{\mathrm{I}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\polylog}{\operatorname{polylog}}
+
+\allowdisplaybreaks
+
+\title{Exact Stabilizer Fidelity and a Linear-over-Log Rank Lower Bound\\
+  for the Qutrit Strange State}
+\author{Jitendra Prajapati\\
+  \small Indian Institute of Technology Madras}
+\date{August 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\ket{S}=(\ket{1}-\ket{2})/\sqrt{2}\) be the qutrit Strange
+state.  We prove that the stabilizer fidelity of every even tensor power is
+exactly
+\[
+  \Fstab(S^{\otimes 2m})=3^{-m}.
+\]
+The proof establishes a prime-qutrit stabilizer-alignment tensorization
+lemma and verifies alignment of the two-copy block.  Combining the fidelity
+formula with an explicit two-term stabilizer decomposition gives the exact
+stabilizer extent \(\xi(S^{\otimes 2m})=3^m\).  We then identify suitably
+rephased normalized qutrit stabilizer states with the minimal vectors of a
+rescaled principal Clifford lattice studied by Wall.  Minkowski's theorem
+therefore gives a dimension-independent determinant bound for every
+independent qutrit stabilizer Gram matrix.  Together with the exact fidelity,
+this implies
+\[
+  \chi(S^{\otimes t})=
+  \Omega\!\left(\frac{t}{\log t}\right)
+\]
+for exact stabilizer rank as \(t\to\infty\), with leading lower-bound
+constant \((\log3)/2\).  This answers the asymptotic Strange-orbit direction
+posed by Labib and Russo and matches the order they obtained for the qutrit
+Hadamard and Norrell orbits.  As a separate consequence, we determine the
+sharp Levi--Civita contraction norm on the entire weighted qutrit graph-state
+subfamily.  The result does not give a constant-error approximate-rank lower
+bound or settle the corresponding unrestricted tensor-norm problem.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Stabilizer rank measures how many stabilizer states are required to express
+a non-stabilizer state exactly.  It controls several classical simulation
+methods for quantum circuits and is closely related to stabilizer fidelity
+and stabilizer extent \cite{BravyiEtAl2019,Labib2022}.  Recent work of Labib
+and Russo proved asymptotic rank lower bounds for the qutrit Hadamard and
+Norrell magic-state orbits, while explicitly leaving an asymptotic lower
+bound for the Strange orbit as an open direction
+\cite{LabibRusso2026}.
+
+Write \(\STAB_n^{(3)}\) for the pure \(n\)-qutrit stabilizer states and set
+\[
+  \Fstab(\psi)=
+  \max_{\ket{\sigma}\in\STAB_n^{(3)}}
+  |\braket{\sigma}{\psi}|^2 .
+\]
+The exact stabilizer rank \(\chi(\psi)\) is the minimum number of terms in
+an exact stabilizer decomposition of \(\ket{\psi}\).  The stabilizer extent
+is
+\[
+  \xi(\psi)=
+  \inf_{\psi=\sum_j c_j\sigma_j}
+  \left(\sum_j |c_j|\right)^2,
+  \qquad \ket{\sigma_j}\in\STAB_n^{(3)}.
+\]
+
+Our main result is the following.
+
+\begin{theorem}[Even-copy Strange-state formulas]\label{thm:main}
+Let \(\ket{S}=(\ket{1}-\ket{2})/\sqrt{2}\).  For every integer
+\(m\geq 1\),
+\begin{align}
+  \Fstab(S^{\otimes 2m})&=3^{-m},\label{eq:main-fidelity}\\
+  \xi(S^{\otimes 2m})&=3^m.\label{eq:main-extent}
+\end{align}
+Moreover, as \(t\to\infty\) through all positive integers,
+\begin{equation}
+  \chi(S^{\otimes t})=
+  \Omega\!\left(\frac{t}{\log t}\right),
+  \label{eq:main-rank}
+\end{equation}
+more precisely,
+\begin{equation}
+  \liminf_{t\to\infty}
+  \frac{\chi(S^{\otimes t})\log t}{t}
+  \geq\frac{\log3}{2}.
+  \label{eq:main-rank-constant}
+\end{equation}
+The fidelity lower bound is attained by a tensor product of \(m\)
+maximally entangled qutrit pairs.
+\end{theorem}
+
+The fidelity and extent statements are exact for every even copy number.
+The rank argument combines Wall's classical minimum-vector theorem for his
+odd-prime Clifford lattices \cite{Wall1962} with a Minkowski determinant
+argument in the style used for qubit stabilizer lattices by Kalra and Sinha
+\cite{KalraSinha2026}.  It does not require a qutrit analogue of the
+Barnes--Wall tensor-product basis whose absence was noted by Kliuchnikov and
+Sch\"onnenbeck \cite{KliuchnikovSchoennenbeck2024}.
+
+For clarity about novelty, a literature search current through the date on
+this manuscript found no prior result that states
+\eqref{eq:main-fidelity}, \eqref{eq:main-extent}, or an asymptotic exact-rank
+lower bound for the Strange orbit.  The dated queries and closest reviewed
+sources are recorded in the repository search log.  This search evidence is
+not a proof of historical priority, and the claims remain subject to ordinary
+expert review.  Section~\ref{sec:limitations} records the precise limitations.
+
+\section{Stabilizer preliminaries}\label{sec:prelim}
+
+Let \(\omega=e^{2\pi\ii/3}\).  On one qutrit, define
+\(X\ket{x}=\ket{x+1}\) and \(Z\ket{x}=\omega^x\ket{x}\), with labels in
+\(\F_3\).  A pure stabilizer state is a common eigenstate of a maximal
+abelian subgroup of the qutrit Pauli group.  A stabilizer projector is the
+orthogonal projector onto a stabilizer code.  Its rank is a power \(3^r\).
+All Clifford transformations below are qutrit Clifford transformations.
+
+For a normalized \(n\)-qutrit state \(\ket{\psi}\) and
+\(0\leq r\leq n\), define
+\begin{equation}
+  F_r(\psi)=3^{-r/2}
+  \max_{\substack{\Pi\text{ stabilizer projector}\\\rank\Pi=3^r}}
+  \bra{\psi}\Pi\ket{\psi}.
+  \label{eq:Fr}
+\end{equation}
+Thus \(F_0=\Fstab\).  Following the alignment terminology introduced for
+qubits by Bravyi et al.\ \cite{BravyiEtAl2019}, call \(\psi\)
+\emph{stabilizer-aligned} when
+\begin{equation}
+  F_r(\psi)\leq F_0(\psi)\qquad(0\leq r\leq n).
+  \label{eq:aligned}
+\end{equation}
+Every \(F_r\), and hence alignment, is invariant under Clifford unitaries.
+
+We will also use the canonical affine-quadratic description of stabilizer
+rays in odd prime dimension.  Up to an overall phase, the \(n\)-qutrit
+stabilizer states are exactly the normalized states of the form
+\begin{equation}
+  \ket{\sigma}=3^{-s/2}
+  \sum_{x\in A}\omega^{Q(x)}\ket{x},
+  \label{eq:canonical}
+\end{equation}
+where \(A\subseteq\F_3^n\) is an affine subspace of size \(3^s\) and
+\(Q:A\to\F_3\) is quadratic
+\cite{HostensDehaeneDeMoor2005,LabibRusso2026}.
+
+\section{Qutrit stabilizer alignment}\label{sec:alignment}
+
+The tensorization step rests on the prime-qutrit version of stabilizer
+alignment.  We include the argument because the original formulation in
+\cite{BravyiEtAl2019} is for qubits.
+
+\begin{lemma}[Bipartite projector normal form]\label{lem:projector-normal}
+Let \(\Pi\) be a qutrit stabilizer projector on a bipartite system
+\(A\otimes B\).  Up to Clifford unitaries local to \(A|B\), and after
+suppressing fixed local rank-one stabilizer factors, \(\Pi\) is a tensor
+product of factors of the following four types:
+\[
+  \id_A,\qquad \id_B,\qquad
+  \sum_{\gamma\in\F_3}\proj{\gamma,\gamma},\qquad
+  \proj{\Phi_3},
+  \quad
+  \ket{\Phi_3}=3^{-1/2}\sum_{\delta\in\F_3}\ket{\delta,\delta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(\rank\Pi=3^r\).
+If \(r=0\), the claim is the pure-state bipartite normal form
+\cite[Theorem 6]{LooiGriffiths2011}.  Suppose henceforth that \(r>0\).
+Choose a stabilizer purification of the normalized state
+\(3^{-r}\Pi\) by adjoining \(r\) qutrits in a third
+system \(C\).  Such a purification is obtained by encoding halves of
+\(r\) maximally entangled pairs into the logical degrees of freedom of the
+stabilizer code.  The prime-qudit tripartite local-Clifford normal form of
+Looi and Griffiths decomposes this pure stabilizer state into local
+stabilizer factors, bipartite maximally entangled factors, and tripartite
+GHZ factors \cite[Theorem 7]{LooiGriffiths2011}.
+
+The reduced state on \(C\) is \(3^{-r}\id_C\).  Consequently no pure
+\(C\)-factor occurs in the normal form, and exactly \(r\) factors involve
+one qutrit of \(C\).  Trace out \(C\) and restore the scalar factor
+\(3^r\).  An EPR factor
+between \(A\) and \(C\) gives \(\id_A\), one between \(B\) and \(C\)
+gives \(\id_B\), a GHZ factor gives
+\(\sum_\gamma\proj{\gamma,\gamma}\), and an EPR factor between \(A\) and
+\(B\) remains \(\proj{\Phi_3}\).  Local pure factors remain local
+rank-one stabilizer projectors.  If the three kinds of factors involving
+\(C\) occur \(a,b,c\) times, respectively, then \(r=a+b+c\), so the
+normalizing factors from the partial trace cancel the restored scalar
+exactly.  This is the asserted form.
+\end{proof}
+
+\begin{theorem}[Qutrit alignment tensorization]\label{thm:alignment}
+If normalized qutrit states \(\ket{\phi}\) and \(\ket{\psi}\) are
+stabilizer-aligned, then \(\ket{\phi}\otimes\ket{\psi}\) is
+stabilizer-aligned and
+\begin{equation}
+  F_0(\phi\otimes\psi)=F_0(\phi)F_0(\psi).
+  \label{eq:tensor-fidelity}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a stabilizer projector \(\Pi\) of rank \(3^r\) across the bipartition
+containing \(\phi\) and \(\psi\).  Local Clifford changes can be absorbed
+into the two states without changing their alignment or fidelity.  Use
+Lemma~\ref{lem:projector-normal}.  Let the numbers of \(\id_A\), \(\id_B\),
+correlated classical, and EPR factors be \(a,b,c,d\), respectively.  Then
+\(r=a+b+c\), and an orthonormal basis for the range of \(\Pi\) is
+\begin{equation}
+  \ket{\Omega_{\alpha,\beta,\gamma}}
+  =3^{-d/2}\sum_{\delta\in\F_3^d}
+  \ket{\alpha,\gamma,\delta}_A
+  \ket{\beta,\gamma,\delta}_B,
+  \label{eq:omega-basis}
+\end{equation}
+indexed by
+\(\alpha\in\F_3^a\), \(\beta\in\F_3^b\), and
+\(\gamma\in\F_3^c\).  Suppressed pure factors are understood in the
+computational labels.
+
+Cauchy--Schwarz in the \(\delta\) sum gives
+\begin{equation}
+  |\braket{\phi,\psi}{\Omega_{\alpha,\beta,\gamma}}|^2
+  \leq 3^{-d}
+  \bra{\phi}\Pi^A_{\alpha,\gamma}\ket{\phi}
+  \bra{\psi}\Pi^B_{\beta,\gamma}\ket{\psi},
+  \label{eq:alignment-cs}
+\end{equation}
+where both projectors on the right have rank \(3^d\).  For fixed
+\(\gamma\), summing \(\Pi^B_{\beta,\gamma}\) over \(\beta\) produces a
+stabilizer projector of rank \(3^{b+d}\).  Alignment of \(\psi\) implies
+\begin{equation}
+  \sum_\beta
+  \bra{\psi}\Pi^B_{\beta,\gamma}\ket{\psi}
+  \leq 3^{(b+d)/2}F_0(\psi).
+  \label{eq:B-sum}
+\end{equation}
+Summing \(\Pi^A_{\alpha,\gamma}\) over \(\alpha,\gamma\) produces a
+stabilizer projector of rank \(3^{a+c+d}\), so
+\begin{equation}
+  \sum_{\alpha,\gamma}
+  \bra{\phi}\Pi^A_{\alpha,\gamma}\ket{\phi}
+  \leq 3^{(a+c+d)/2}F_0(\phi).
+  \label{eq:A-sum}
+\end{equation}
+Summing \eqref{eq:alignment-cs} and using \eqref{eq:B-sum} and
+\eqref{eq:A-sum} yields
+\[
+  \bra{\phi,\psi}\Pi\ket{\phi,\psi}
+  \leq
+  3^{-d+(b+d)/2+(a+c+d)/2}F_0(\phi)F_0(\psi)
+  =3^{r/2}F_0(\phi)F_0(\psi).
+\]
+After the normalization in \eqref{eq:Fr}, this proves
+\[
+  F_r(\phi\otimes\psi)\leq F_0(\phi)F_0(\psi)
+  \quad\text{for every }r.
+\]
+For \(r=0\), the reverse inequality follows by taking a tensor product of
+optimal pure stabilizer states.  Hence \eqref{eq:tensor-fidelity} holds, and
+the inequalities for all \(r\) show that the product is aligned.
+\end{proof}
+
+\section{Alignment of the two-copy block}\label{sec:two-copy}
+
+We now compute all three quantities \(F_r(S\otimes S)\).
+
+\begin{lemma}\label{lem:one-copy}
+The one-qutrit Strange state satisfies \(F_0(S)=1/2\).
+\end{lemma}
+
+\begin{proof}
+The three computational stabilizer states have squared overlap \(0\) or
+\(1/2\) with \(S\).  Every other one-qutrit stabilizer state has three
+equal-magnitude amplitudes whose phases are powers of \(\omega\).  Its
+overlap with \(S\) is therefore
+\[
+  \frac{\zeta_1-\zeta_2}{\sqrt{6}},
+  \qquad \zeta_1,\zeta_2\in\{1,\omega,\omega^2\},
+\]
+whose squared magnitude is at most \(1/2\).  A computational state
+\(\ket{1}\) attains the bound.
+\end{proof}
+
+\begin{proposition}\label{prop:S2-aligned}
+For \(\phi=S\otimes S\),
+\begin{equation}
+  F_0(\phi)=\frac13,\qquad
+  F_1(\phi)=\frac{1}{2\sqrt3},\qquad
+  F_2(\phi)=\frac13.
+  \label{eq:S2-Fr}
+\end{equation}
+In particular, \(S\otimes S\) is stabilizer-aligned.
+\end{proposition}
+
+\begin{proof}
+The bipartite normal form for pure prime-qutrit stabilizer states says that
+every two-qutrit stabilizer state is, up to local Cliffords, either a product
+state or a maximally entangled state
+\cite[Theorem 6]{LooiGriffiths2011}.  Lemma~\ref{lem:one-copy} bounds the
+product case by \(1/4\).  Write an arbitrary maximally entangled state as
+\(\ket{M_U}=(\id\otimes U)\ket{\Phi_3}\), where \(U\) is unitary.  Then
+\[
+  |\braket{M_U}{S,S}|^2
+  =\frac13|\bra{S^*}U^\dagger\ket{S}|^2
+  \leq\frac13.
+\]
+The standard \(\ket{\Phi_3}\) attains equality because \(S\) is real.
+Thus \(F_0(\phi)=1/3\).
+
+A rank-three stabilizer projector on two qutrits is an eigenspace projector
+of one nonidentity two-qutrit Pauli \(P_A\otimes P_B\).  If one local factor
+is the identity, the relevant probability is a one-qutrit Pauli outcome
+probability and is at most \(1/2\) by Lemma~\ref{lem:one-copy}.  If both
+factors are nonidentity, let \((p_j)_{j\in\F_3}\) and
+\((q_j)_{j\in\F_3}\) be their outcome distributions on \(S\).  Every
+outcome eigenstate is a one-qutrit stabilizer state, so
+\(p_j,q_j\leq1/2\).  The probability of any product-Pauli eigenvalue is a
+cyclic convolution, bounded by
+\[
+  \sum_j p_jq_{k-j}\leq(\max_j p_j)\sum_jq_{k-j}\leq\frac12.
+\]
+The eigenspace of \(Z\otimes\id\) with first qutrit \(\ket{1}\) attains
+probability \(1/2\).  The normalization in \eqref{eq:Fr} therefore gives
+\(F_1(\phi)=1/(2\sqrt3)\).
+
+Finally, the only rank-nine projector is the identity, so
+\(F_2(\phi)=3^{-1}=1/3\).  These values prove alignment.
+\end{proof}
+
+\begin{corollary}[Exact even-copy fidelity]\label{cor:fidelity}
+For every \(m\geq1\),
+\[
+  \Fstab(S^{\otimes2m})=3^{-m}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:alignment} repeatedly to the aligned two-copy block
+from Proposition~\ref{prop:S2-aligned}.  This gives
+\(F_0(S^{\otimes2m})=F_0(S\otimes S)^m=3^{-m}\).  The lower bound is
+realized by \(\ket{\Phi_3}^{\otimes m}\).
+\end{proof}
+
+\section{Exact stabilizer extent}\label{sec:extent}
+
+For any exact stabilizer decomposition
+\(\ket{\psi}=\sum_jc_j\ket{\sigma_j}\) of a normalized state,
+\[
+  1=|\braket{\psi}{\psi}|
+  \leq\sum_j|c_j|\,|\braket{\psi}{\sigma_j}|
+  \leq\sqrt{\Fstab(\psi)}\sum_j|c_j|.
+\]
+Taking the infimum gives the general dual bound
+\begin{equation}
+  \xi(\psi)\geq\Fstab(\psi)^{-1}.
+  \label{eq:extent-lower}
+\end{equation}
+
+For the matching upper bound, define two normalized stabilizer states
+\begin{equation}
+  \ket{\sigma_j}=\frac13\sum_{y\in\F_3^2}
+  \omega^{Q_j(y)}\ket{y_0,y_1},
+  \label{eq:sigma-def}
+\end{equation}
+where
+\[
+  Q_1(y)=y_0^2+y_0y_1+y_1^2,
+  \qquad
+  Q_2(y)=y_0^2+2y_0y_1+y_1^2.
+\]
+Their stabilizer character follows directly from the canonical form
+\eqref{eq:canonical}.  The two-copy identity used by Labib and Russo
+\cite[Theorem 2]{LabibRusso2026} can be checked term by term:
+\begin{align}
+  \ket{\sigma_1}-\ket{\sigma_2}
+  &=\frac{2\ii\sqrt3}{3}\,\omega^2\ket{S}^{\otimes2},\notag\\
+  \ket{S}^{\otimes2}
+  &=-\frac{\ii\sqrt3}{2}\,\omega
+  \bigl(\ket{\sigma_1}-\ket{\sigma_2}\bigr).
+  \label{eq:two-copy-decomp}
+\end{align}
+Indeed, the difference in \eqref{eq:sigma-def} vanishes unless
+\(y_0,y_1\neq0\); on the four remaining basis elements it is a common
+multiple of
+\(\ket{11}-\ket{12}-\ket{21}+\ket{22}=2\ket{S}^{\otimes2}\).
+
+The coefficient one-norm in \eqref{eq:two-copy-decomp} is \(\sqrt3\).
+Tensoring it \(m\) times proves \(\xi(S^{\otimes2m})\leq3^m\), while
+Corollary~\ref{cor:fidelity} and \eqref{eq:extent-lower} give the reverse
+inequality.  Hence
+\[
+  \xi(S^{\otimes2m})=3^m.
+\]
+
+\section{Wall's qutrit Clifford lattice}\label{sec:wall}
+
+The rank argument uses a classical minimum-vector theorem for an odd-prime
+Clifford lattice.  We spell out the normalization because it is the bridge
+between Wall's notation and normalized qutrit stabilizer states.
+
+Let \(E=\mathbb Q(\omega)\), whose ring of integers is
+\(\mathcal O_E=\Z[\omega]\), and put
+
+\begin{equation}
+  \theta=\sum_{a\in\F_3}\omega^{a^2}=1+2\omega=\ii\sqrt3.
+  \label{eq:wall-theta}
+\end{equation}
+
+For an \(s\)-dimensional affine coset \(A\subseteq\F_3^n\) and a quadratic
+function \(Q:A\to\F_3\), Wall defines
+
+\begin{equation}
+  [A;Q]=\theta^{\,n-s}\sum_{x\in A}\omega^{Q(x)}\ket{x}.
+  \label{eq:wall-vector}
+\end{equation}
+
+His equation~(4.1.1) identifies the principal lattice
+\(\Lambda_n^{(1)}\) as the \(\mathcal O_E\)-span of all such vectors, and
+Theorem~4.3.1 states that these are precisely its minimal-vector pairs
+\cite{Wall1962}.  The exception in that theorem concerns
+\(\Lambda_n^{(2)}\) at \(p=3,5\), not the lattice \(\Lambda_n^{(1)}\) used
+here.
+
+Wall's real squared norm is the field trace of the physical Hermitian
+squared norm.  At \(p=3\) it is therefore twice the ordinary squared
+complex norm.  Every vector in \eqref{eq:wall-vector} has ordinary squared
+norm
+
+\begin{equation}
+  |\theta|^{2(n-s)}|A|=3^{n-s}3^s=3^n.
+  \label{eq:wall-minimum}
+\end{equation}
+
+Consequently, for the rescaled lattice
+
+\begin{equation}
+  \mathcal M_n=3^{-n/2}\Lambda_n^{(1)},
+  \label{eq:normalized-wall-lattice}
+\end{equation}
+
+every nonzero vector has physical length at least one.  Moreover, comparing
+\eqref{eq:wall-vector} with the canonical stabilizer form
+\eqref{eq:canonical} gives
+
+\begin{equation}
+  3^{-n/2}[A;Q]=\ii^{\,n-s}\ket{\sigma_{A,Q}}.
+  \label{eq:wall-stabilizer-identification}
+\end{equation}
+
+Thus each normalized qutrit stabilizer ray has a phase representative in
+\(\mathcal M_n\).  Although \(\ii\notin\Z[\omega]\), no use is made of
+\(\ii\) as a \(\Z[\omega]\)-scalar and the coefficient ring need not be
+enlarged: \(\mathcal M_n\) is a real rescaling, the vector on the left side
+of \eqref{eq:wall-stabilizer-identification} is itself in
+\(\mathcal M_n\), and the compensating phase can be absorbed into a complex
+coefficient in any stabilizer decomposition.
+
+As an exact finite cross-check, Wall's equations~(4.1.11)--(4.1.12) give
+
+\begin{equation}
+  [\Z[\omega]^{3^n}:\Lambda_n^{(1)}]
+  =3^{((2n+1)3^n-1)/4}.
+  \label{eq:wall-index}
+\end{equation}
+
+The exponents for \(n=1,2,3\) are \(2,11,47\), exactly matching the
+independent Hermite-normal-form calculations recorded with the verifier
+artifacts.  This cross-check is not used in the proof.
+
+\begin{lemma}[Uniform qutrit stabilizer Gram determinant]\label{lem:wall-gram}
+Let \(G\) be the Gram matrix of \(k\) complex-linearly independent
+normalized \(n\)-qutrit stabilizer states.  Then
+
+\begin{equation}
+  \det G\geq
+  \frac{1}{k!}\left(\frac{\pi}{2\sqrt3}\right)^k.
+  \label{eq:wall-gram-det}
+\end{equation}
+
+If \(\lambda_{\min}(G)\) is its least eigenvalue, then
+
+\begin{equation}
+  \lambda_{\min}(G)\geq
+  \frac{1}{a_k k!}\left(\frac{\pi}{2\sqrt3}\right)^k,
+  \qquad
+  a_1=1,
+  \quad
+  a_k=\left(\frac{k}{k-1}\right)^{k-1}\leq e
+  \quad(k\geq2).
+  \label{eq:wall-gram-eigenvalue}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose for each stabilizer ray the phase representative
+\(\ket{\tau_j}\in\mathcal M_n\) from
+\eqref{eq:wall-stabilizer-identification}.  Rephasing conjugates \(G\) by
+a diagonal unitary and leaves its determinant and eigenvalues unchanged.
+The real \(2k\)-dimensional lattice
+
+\[
+  L=\sum_{j=1}^k\Z[\omega]\ket{\tau_j}
+\]
+
+is a sublattice of \(\mathcal M_n\), so its minimum length is at least one.
+Complex independence of the \(\tau_j\) implies real independence of
+\(\{\tau_j,\omega\tau_j:1\leq j\leq k\}\).  The coefficient lattice
+\(\Z[\omega]^k\) has covolume \((\sqrt3/2)^k\), while the complex-linear
+map with columns \(\tau_j\) has real volume multiplier \(\det G\).  Hence
+
+\begin{equation}
+  \operatorname{covol}(L)=\left(\frac{\sqrt3}{2}\right)^k\det G.
+  \label{eq:lattice-covolume}
+\end{equation}
+
+Here and below, covolume is computed inside the \(2k\)-dimensional real
+span of \(L\).
+
+The open unit ball contains no nonzero point of \(L\).  Minkowski's
+convex-body theorem, applied to balls with radius tending to one, gives
+
+\[
+  \frac{\pi^k}{k!}\leq 2^{2k}\operatorname{covol}(L).
+\]
+
+Together with \eqref{eq:lattice-covolume}, this proves
+\eqref{eq:wall-gram-det}.  For \(k=1\),
+\eqref{eq:wall-gram-eigenvalue} is immediate.  For \(k\geq2\), since
+\(\Tr G=k\), AM--GM applied to the other \(k-1\) eigenvalues yields
+
+\[
+  \det G
+  \leq\lambda_{\min}(G)
+  \left(\frac{k-\lambda_{\min}(G)}{k-1}\right)^{k-1}
+  \leq a_k\lambda_{\min}(G),
+\]
+
+which proves \eqref{eq:wall-gram-eigenvalue}.
+\end{proof}
+
+\section{An elementary fallback Gram bound}\label{sec:gram}
+
+For completeness, we also record a self-contained separation argument that
+uses only affine-quadratic amplitudes and Eisenstein integrality.  It is not
+needed for the stronger bound from Lemma~\ref{lem:wall-gram}; by itself it
+gives the weaker but still growing order
+\(\Omega(\log t/\log\log t)\).
+
+The passage from fidelity to exact stabilizer rank needs a uniform lower
+bound on the least eigenvalue of every fixed-size independent stabilizer
+Gram matrix.  Mehraban and Tahmasbi prove an existence result of this kind
+in their qubit setting \cite{MehrabanTahmasbi2025}.  We give an explicit
+qutrit argument.
+
+Set \(b_1=1\).  For \(k\geq2\), recursively define
+\begin{equation}
+  \e_k=\frac{b_{k-1}}{2k},
+  \qquad
+  b_k=\min\left\{
+  \frac{b_{k-1}}2,
+  k^{1-k}\e_k^{2k(k-1)}
+  \right\}.
+  \label{eq:b-recurrence}
+\end{equation}
+
+\begin{lemma}[Qutrit stabilizer Gram separation]\label{lem:gram}
+The smallest eigenvalue of the Gram matrix of any linearly independent
+family of at most \(k\) normalized qutrit stabilizer states is at least
+\(b_k\).
+\end{lemma}
+
+\begin{proof}
+We induct on \(k\).  The assertion for \(k=1\) is immediate.  The sequence
+\((b_k)\) is nonincreasing, so a family of fewer than \(k\) states is handled
+by the corresponding earlier case.  Consider an independent family of
+exactly \(k\) states with positive-definite Gram matrix \(G\).  Form a graph
+on the states by joining \(i\) and \(j\) when
+\(|G_{ij}|\geq\e_k\).
+
+Suppose first that this threshold graph is disconnected.  Delete the
+cross-component entries of \(G\) to obtain a block-diagonal matrix \(B\).
+Every block has size less than \(k\), hence
+\(\lambda_{\min}(B)\geq b_{k-1}\).  The deleted Hermitian matrix has every
+absolute row sum less than \(k\e_k=b_{k-1}/2\), so its operator norm is at
+most \(b_{k-1}/2\).  Weyl's inequality gives
+\begin{equation}
+  \lambda_{\min}(G)\geq b_{k-1}/2.
+  \label{eq:disconnected-bound}
+\end{equation}
+
+Now suppose the threshold graph is connected.  Apply one common Clifford
+that sends one state to a computational-basis state.  This preserves all
+inner products.  Express each transformed state in the canonical form
+\eqref{eq:canonical}.  If two such states have support sizes \(u\leq v\),
+then the triangle inequality on their support intersection gives
+\begin{equation}
+  |\braket{\sigma}{\tau}|
+  \leq\frac{u}{\sqrt{uv}}=\sqrt{u/v}.
+  \label{eq:support-ratio}
+\end{equation}
+Along a threshold edge, the larger support is therefore at most
+\(\e_k^{-2}\) times the smaller one.  Every vertex is joined to the
+one-point root by a path of length at most \(k-1\), so all support sizes are
+at most
+\begin{equation}
+  D=\e_k^{-2(k-1)}.
+  \label{eq:D}
+\end{equation}
+
+Choose the overall phase of every ray as in \eqref{eq:canonical}.  Such
+independent rephasings conjugate \(G\) by a diagonal unitary and do not
+change its eigenvalues.  Let \(R\) be diagonal with
+\(R_{ii}=\sqrt{|A_i|}\), the square root of the \(i\)-th support size, and
+put \(H=RGR\).  Each entry of \(H\) is a finite sum of powers of \(\omega\),
+so \(H\) has entries in the Eisenstein integers \(\Z[\omega]\).  Since
+\(H\) is Hermitian positive definite,
+\[
+  \det H\in\Z[\omega]\cap\mathbb{R}=\Z,
+  \qquad \det H>0.
+\]
+Consequently \(\det H\geq1\).  Equation~\eqref{eq:D} now yields
+\begin{equation}
+  \det G=\frac{\det H}{\prod_i|A_i|}\geq D^{-k}.
+  \label{eq:detG}
+\end{equation}
+The eigenvalues of \(G\) are positive and sum to \(\Tr G=k\); in
+particular, every eigenvalue is at most \(k\).  It follows that
+\begin{equation}
+  \lambda_{\min}(G)
+  \geq\frac{\det G}{k^{k-1}}
+  \geq k^{1-k}\e_k^{2k(k-1)}.
+  \label{eq:connected-bound}
+\end{equation}
+The minimum of \eqref{eq:disconnected-bound} and
+\eqref{eq:connected-bound} is precisely \(b_k\), completing the induction.
+\end{proof}
+
+\begin{remark}
+The number of qutrits does not enter \(b_k\).  The bound is extremely small
+as a function of \(k\), but positivity with explicit dimension-independent
+control is enough for the asymptotic consequence below.
+\end{remark}
+
+\section{From fidelity to exact rank}\label{sec:rank}
+
+We first use the Wall-lattice determinant bound to obtain the main rank
+estimate.  The elementary fallback consequence is recorded afterward.
+
+\begin{proposition}[Wall-lattice rank-to-fidelity bound]
+\label{prop:wall-rank-fid}
+If a normalized \(n\)-qutrit state \(\ket{\psi}\) has exact stabilizer rank
+\(k\), then
+
+\begin{equation}
+  \Fstab(\psi)\geq
+  \frac{1}{k a_k k!}
+  \left(\frac{\pi}{2\sqrt3}\right)^k,
+  \label{eq:wall-rank-fid}
+\end{equation}
+
+where \(a_k\) is defined in Lemma~\ref{lem:wall-gram}.
+\end{proposition}
+
+\begin{proof}
+Choose a minimum stabilizer decomposition and prune it to \(k\)
+linearly independent columns, collected in a matrix \(A\).  With
+\(G=A^\dagger A\), the matrix \(A G^{-1}A^\dagger\) is the orthogonal
+projector onto their span.  Lemma~\ref{lem:wall-gram} therefore gives
+
+\begin{align*}
+  1
+  &=\bra{\psi}A G^{-1}A^\dagger\ket{\psi}\\
+  &\leq\lambda_{\min}(G)^{-1}
+    \sum_{j=1}^k|\braket{\sigma_j}{\psi}|^2\\
+  &\leq\lambda_{\min}(G)^{-1}k\Fstab(\psi),
+\end{align*}
+
+and substitution of \eqref{eq:wall-gram-eigenvalue} proves the claim.
+\end{proof}
+
+\begin{corollary}[Linear-over-log Strange-state rank]
+\label{cor:wall-rank}
+Let \(k_m=\chi(S^{\otimes2m})\).  Then
+
+\begin{equation}
+  3^m\leq k_m a_{k_m}k_m!
+  \left(\frac{2\sqrt3}{\pi}\right)^{k_m},
+  \label{eq:explicit-wall-rank}
+\end{equation}
+
+and consequently
+
+\begin{equation}
+  \liminf_{m\to\infty}
+  \frac{k_m\log m}{m}\geq\log3.
+  \label{eq:even-rank-leading-constant}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Combine Corollary~\ref{cor:fidelity} with
+Proposition~\ref{prop:wall-rank-fid} to obtain
+\eqref{eq:explicit-wall-rank}.  Put \(C=2\sqrt3/\pi>1\).  Since
+\(a_k\leq e\) and \(k!\leq k^k\), taking logarithms gives
+
+\begin{equation}
+  m\log3\leq1+\log k_m+k_m\log k_m+k_m\log C.
+  \label{eq:wall-rank-log}
+\end{equation}
+
+For every \(m\) with \(k_m>m\), the ratio
+\(k_m\log m/m\) is larger than \(\log m\).  For every \(m\) with
+\(k_m\leq m\), equation~\eqref{eq:wall-rank-log} implies
+
+\[
+  k_m\geq
+  \frac{m\log3-1-\log m}{\log m+\log C}.
+\]
+
+Taking the smaller of these two valid case bounds and then letting
+\(m\to\infty\) proves \eqref{eq:even-rank-leading-constant}.
+\end{proof}
+
+\subsection{Elementary fallback consequence}
+
+\begin{proposition}[Explicit rank-to-fidelity implication]\label{prop:rank-fid}
+For every normalized qutrit state \(\ket{\psi}\) and every \(k\geq1\),
+\begin{equation}
+  \chi(\psi)\leq k
+  \quad\Longrightarrow\quad
+  \Fstab(\psi)\geq\frac{b_k}{k}.
+  \label{eq:rank-to-fid}
+\end{equation}
+Consequently,
+\begin{equation}
+  3^{-m}<\frac{b_k}{k}
+  \quad\Longrightarrow\quad
+  \chi(S^{\otimes2m})>k.
+  \label{eq:explicit-rank}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Prune a stabilizer decomposition of \(\psi\) to a linearly independent
+family of \(j\leq k\) stabilizer columns and let \(A\) be the matrix having
+those columns.  Its Gram matrix is \(G=A^\dagger A\).  Since \(\psi\) lies
+in the column span of \(A\), the orthogonal projector formula and
+Lemma~\ref{lem:gram} give
+\begin{align*}
+  1
+  &=\bra{\psi}A G^{-1}A^\dagger\ket{\psi}\\
+  &\leq b_k^{-1}\|A^\dagger\psi\|_2^2\\
+  &=b_k^{-1}\sum_{i=1}^j|\braket{\sigma_i}{\psi}|^2\\
+  &\leq b_k^{-1}k\Fstab(\psi).
+\end{align*}
+This proves \eqref{eq:rank-to-fid}.  Equation~\eqref{eq:explicit-rank}
+then follows from Corollary~\ref{cor:fidelity} by contraposition.
+\end{proof}
+
+We next extract a simple asymptotic form.  All logarithms in this section
+are natural.  Put \(L_k=-\log b_k\).  The exact recurrence
+\eqref{eq:b-recurrence} becomes
+\begin{equation}
+  L_k=\max\left\{
+  L_{k-1}+\log2,
+  (k-1)\log k+2k(k-1)(L_{k-1}+\log(2k))
+  \right\}.
+  \label{eq:L-recurrence}
+\end{equation}
+
+\begin{lemma}\label{lem:L-envelope}
+For every \(k\geq1\),
+\begin{equation}
+  L_k\leq(64k^2)^k.
+  \label{eq:L-envelope}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(M_k=(64k^2)^k\).  The case \(k=1\) is immediate.  If
+\(L_{k-1}\leq M_{k-1}\), both branches of
+\eqref{eq:L-recurrence} are bounded by
+\[
+  3k^2\bigl(M_{k-1}+\log(2k)\bigr)
+  \leq6k^2M_{k-1},
+\]
+where \(\log(2k)\leq M_{k-1}\) for \(k\geq2\).  On the other hand,
+\[
+  \frac{M_k}{k^2M_{k-1}}
+  =64\left(\frac{k}{k-1}\right)^{2(k-1)}\geq64.
+\]
+Thus \(L_k\leq M_k\), completing the induction.
+\end{proof}
+
+\begin{corollary}[Asymptotic exact-rank lower bound]\label{cor:rank}
+As \(m\to\infty\),
+\[
+  \chi(S^{\otimes2m})=
+  \Omega\!\left(\frac{\log m}{\log\log m}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+For sufficiently large \(m\), take
+\[
+  k=\left\lfloor\frac{\log m}{8\log\log m}\right\rfloor.
+\]
+Then
+\[
+  \log\bigl((64k^2)^k\bigr)
+  =k(\log64+2\log k)
+  \leq\frac38\log m
+\]
+for all sufficiently large \(m\).  Lemma~\ref{lem:L-envelope} therefore
+gives \(L_k\leq m^{3/8}\), and hence
+\(L_k+\log k<m\log3\).  Equivalently,
+\(3^{-m}<b_k/k\).  Proposition~\ref{prop:rank-fid} gives
+\(\chi(S^{\otimes2m})>k\).  Finally,
+\(k\geq(\log m)/(16\log\log m)\) for all sufficiently large \(m\), which
+proves the claimed order.
+\end{proof}
+
+\begin{proposition}[Monotonicity under adding a Strange state]
+For every \(n\geq1\),
+\[
+  \chi(S^{\otimes(n+1)})\geq\chi(S^{\otimes n}).
+\]
+Consequently, as \(t\to\infty\) through all positive integers,
+\[
+  \chi(S^{\otimes t})=
+  \Omega\!\left(\frac{t}{\log t}\right),
+\]
+and in fact
+\[
+  \liminf_{t\to\infty}
+  \frac{\chi(S^{\otimes t})\log t}{t}
+  \geq\frac{\log3}{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply \(\id\otimes\bra{1}\) on the last qutrit of any exact stabilizer
+decomposition of \(S^{\otimes(n+1)}\).  Postselection of a stabilizer state
+onto the computational-basis outcome \(1\) is either zero or proportional
+to an \(n\)-qutrit stabilizer state, while
+\[
+  (\id\otimes\bra{1})S^{\otimes(n+1)}
+  =2^{-1/2}S^{\otimes n}.
+\]
+After discarding zero terms and absorbing the nonzero proportionality
+constants into the coefficients, this gives a stabilizer decomposition of
+\(S^{\otimes n}\) with no more terms.  Hence the ranks are nondecreasing.
+For arbitrary \(t\), compare with the largest even integer \(2m\leq t\)
+and apply Corollary~\ref{cor:wall-rank}.  Since
+\(m/t\to1/2\) and \(\log t/\log m\to1\), the stated leading constant
+follows.
+\end{proof}
+
+The Wall-lattice argument therefore gives the same
+\(\Omega(t/\log t)\) order for the Strange orbit that Labib and Russo proved
+for the qutrit Hadamard and Norrell orbits \cite{LabibRusso2026}.  Wall's
+minimum-vector theorem is classical, and the normalization is the bridge to
+qutrit stabilizers.  The claimed new consequence is obtained only by combining
+that bridge with the exact Strange fidelity and the Minkowski Gram argument.
+
+\section{Limitations and claim boundary}\label{sec:limitations}
+
+The results above have three important boundaries.
+
+\begin{enumerate}[leftmargin=2.1em]
+\item \textbf{Exact versus approximate rank.}
+If a normalized \(\ket{\varphi}\) obeys
+\(\|\varphi-S^{\otimes2m}\|_2\leq\eta\), then
+\[
+  \Fstab(\varphi)
+  \leq\bigl(3^{-m/2}+\eta\bigr)^2.
+\]
+Together with Proposition~\ref{prop:wall-rank-fid}, this rules out rank at most
+\(k\) only when the displayed upper bound is below
+\[
+  \frac{1}{k a_k k!}
+  \left(\frac{\pi}{2\sqrt3}\right)^k.
+\]
+Here we used that the right side of \eqref{eq:wall-rank-fid} decreases with
+the rank: writing \(c=\pi/(2\sqrt3)<1\), the ratio of consecutive
+thresholds is
+\[
+  \frac{c\,k a_k}{(k+1)^2a_{k+1}}<1.
+\]
+Here \(a_{k+1}\geq a_k\).  Since this threshold tends to zero, the argument does not prove a
+constant-error approximate-rank lower bound.
+
+\item \textbf{Graph states versus arbitrary tensors.}
+Appendix~\ref{app:graph} proves a sharp alternating-contraction bound for
+the weighted qutrit graph-state subfamily.  It does not establish the same
+bound for arbitrary normalized tensors.  In particular, the unrestricted
+all-copy Werner--Holevo or hyperdeterminant-type norm problem remains open.
+
+\item \textbf{Classical input, priority, and acceptance.}
+Wall's all-\(n\) minimum-vector theorem is classical and is not claimed as
+new.  Nor do we claim the normalization bridge as a stand-alone discovery.
+The new claim is the combined consequence of that bridge, the exact Strange
+fidelity, Wall's theorem, and the Minkowski Gram argument.  This answers the
+mathematical open direction stated in \cite{LabibRusso2026}, and a search
+through August 16, 2026 found no prior paper with the same conclusion.
+Search evidence supports, but cannot certify, historical priority.  Priority,
+correctness, and significance should be assessed independently through
+circulation and peer review.
+\end{enumerate}
+
+\section*{Research direction and computational-assistance disclosure}
+
+The author directed the problem selection, research objectives, proof
+development, verification standards, and manuscript revision.  OpenAI Codex
+was used as a research and coding assistant for literature discovery, proof
+exploration, independent-check implementation, and manuscript preparation.
+All theorem statements and claim boundaries remain the author's
+responsibility.  The repository records a more detailed provenance log.
+
+\appendix
+
+\section{Weighted graph states and a Levi-Civita contraction}
+\label{app:graph}
+
+This appendix derives the graph-state consequence without invoking any
+unproved tensor-norm statement.  Let \(A\) be a symmetric zero-diagonal
+\(N\times N\) matrix over \(\F_3\), and define
+\[
+  Q_A(x)=\sum_{u<v}A_{uv}x_ux_v,
+  \qquad
+  w_A(x)=3^{-N/2}\omega^{Q_A(x)}.
+\]
+The corresponding weighted qutrit graph state is
+\[
+  \ket{G_A}=\sum_{x\in\F_3^N}w_A(x)\ket{x}.
+\]
+Let \(\epsilon_{abc}\) be the three-dimensional Levi-Civita symbol and
+define
+\begin{equation}
+  T_N(w,w,w)=
+  \sum_{x,y,z\in\F_3^N}
+  \left(\prod_{i=1}^N\epsilon_{x_i y_i z_i}\right)
+  w(x)w(y)w(z).
+  \label{eq:TN-def}
+\end{equation}
+
+\begin{proposition}[Exact Boolean-spin reduction]\label{prop:graph-reduction}
+For every weighted qutrit graph state,
+\begin{equation}
+  T_N(w_A,w_A,w_A)=3^{-N/2}
+  \sum_{d\in\{+1,-1\}^N}
+  \left(\prod_i d_i\right)\omega^{-Q_A(d)}.
+  \label{eq:boolean-reduction}
+\end{equation}
+Moreover,
+\begin{equation}
+  |T_N(w_A,w_A,w_A)|
+  =2^{N/2}|\braket{G_A}{S^{\otimes N}}|.
+  \label{eq:T-overlap}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At each site, every nonzero term in \eqref{eq:TN-def} is a permutation of
+\(\F_3\).  Every such permutation has a unique affine representation
+\[
+  r\longmapsto b_i+d_ir,
+  \qquad b_i\in\F_3,\quad d_i\in\{+1,-1\},
+\]
+and its sign is \(d_i\).  For every edge \(\{u,v\}\),
+\[
+  \sum_{r\in\F_3}(b_u+d_ur)(b_v+d_vr)=-d_ud_v\pmod3,
+\]
+because \(\sum_r1=\sum_rr=0\) and \(\sum_rr^2=-1\) in \(\F_3\).
+Thus the phase is independent of all \(b_i\).  Their sum contributes
+\(3^N\), while the three graph-state amplitudes contribute
+\(3^{-3N/2}\), proving \eqref{eq:boolean-reduction}.
+
+Directly from the support and signs of \(S\), if the Boolean sum in
+\eqref{eq:boolean-reduction} is denoted by \(Z_A\), then
+\[
+  \braket{G_A}{S^{\otimes N}}=6^{-N/2}Z_A.
+\]
+Comparison with \eqref{eq:boolean-reduction} proves
+\eqref{eq:T-overlap}.
+\end{proof}
+
+\begin{corollary}[Sharp graph-state bound]\label{cor:graph-bound}
+If \(N=2m\), then
+\begin{equation}
+  |T_N(w_A,w_A,w_A)|\leq
+  \left(\frac{2}{\sqrt3}\right)^m,
+  \label{eq:graph-bound}
+\end{equation}
+and equality is attained by every disjoint union of \(m\) nonzero weighted
+edges.  If \(N\) is odd, the contraction vanishes.
+\end{corollary}
+
+\begin{proof}
+Graph states are stabilizer states.  For \(N=2m\), Corollary
+\ref{cor:fidelity} and \eqref{eq:T-overlap} give
+\[
+  |T_N|\leq2^{N/2}3^{-N/4}
+  =\left(\frac{2}{\sqrt3}\right)^m.
+\]
+For an edge of nonzero weight \(a\in\{1,2\}\), its factor in the Boolean
+sum is
+\[
+  \sum_{d,e\in\{+1,-1\}}de\,\omega^{-ade}
+  =2(\omega^{-a}-\omega^a),
+\]
+which has magnitude \(2\sqrt3\).  A disjoint union of \(m\) edges hence
+has \(|Z_A|=(2\sqrt3)^m\) and attains \eqref{eq:graph-bound}.  Finally, for
+odd \(N\), the substitution \(d\mapsto-d\) in
+\eqref{eq:boolean-reduction} preserves the quadratic phase and negates
+\(\prod_i d_i\), so the sum cancels in pairs.
+\end{proof}
+
+\section{Independent verifier appendix}\label{app:verifiers}
+
+The analytic proofs do not depend on numerical computation.  The public
+repository nevertheless contains independent, deterministic,
+dependency-light audits for normalization-sensitive finite cases, together
+with archived exact-computation outputs and optional environment-specific
+replay scripts:
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.39\textwidth}
+                >{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+Script & Scope \\
+\midrule
+\url{verify/verify_strange_stabilizer_alignment.py}
+& Exact Eisenstein-arithmetic enumeration of all 12 one-qutrit and all 360
+two-qutrit stabilizer rays, together with the Pauli-outcome constants in
+Proposition~\ref{prop:S2-aligned}. \\
+\addlinespace
+\url{verify/verify_qutrit_graph_hdet_ising.py}
+& Exact check of the affine-permutation reduction, matching saturation, odd
+copy cancellation, and all weighted four-vertex graphs. \\
+\addlinespace
+\url{verify/verify_qutrit_gram_integrality.py}
+& Exact Eisenstein checks of scaled Gram determinants for exhaustive pairs
+and deterministic larger families. \\
+\addlinespace
+\url{verify/verify_qutrit_stabilizer_gram_bound.py}
+& Exhaustive independent one-qutrit families and two-qutrit pairs, plus
+deterministic high-precision checks of triples and quadruples. \\
+\addlinespace
+\url{audits/audit_strange_gram_rank.py}
+& Independent exact-arithmetic audit of Gram integrality and the explicit
+recurrence envelope in Lemma~\ref{lem:L-envelope}. \\
+\addlinespace
+\url{audits/audit_wall_minkowski_rank.py}
+& Exact audit of the complex-to-real covolume identity, Wall index
+exponents, packaged-construction metadata and hashes, archived-output
+integrity, and the rank-bound constants. \\
+\addlinespace
+\url{wall_lattice/certificates/README.md}
+& Optional PARI/GP and \texttt{fpylll} commands for replaying the exact finite
+checks at \(n=1,2,3\), archived outputs, and clearly labeled GPU
+falsification searches. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From the repository root, the default dependency-light audit suite is
+\begin{verbatim}
+python3 verify_all.py
+\end{verbatim}
+This default suite validates the packaged metadata, hashes, and archived
+outputs; it does not invoke PARI/GP or \texttt{fpylll}.  The certificate
+README records the extra dependencies and commands for those optional exact
+replays.
+The code and audit notes are available in the
+\href{https://github.com/infinityscroll/strange-stabilizer-rank}%
+{public repository}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

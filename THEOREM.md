@@ -1,4 +1,4 @@
-# Exact stabilizer fidelity of even tensor powers of the qutrit Strange state
+# Exact Strange-state fidelity, extent, and a linear-over-log rank bound
 
 ## Theorem
 
@@ -16,7 +16,17 @@ max_(|sigma> in STAB_(2m)^(3)) |<sigma|S^tensor(2m)>|^2 = 3^(-m).   (1)
 ```
 
 The lower bound is attained by a tensor product of `m` maximally entangled
-qutrit pairs.  The proof below gives the matching upper bound.
+qutrit pairs.  In addition,
+
+```text
+xi(S^tensor(2m))=3^m,
+chi(S^tensor(t))=Omega(t/log t),
+liminf_(t->infinity) chi(S^tensor(t)) log(t)/t >= log(3)/2.
+```
+
+The proof below gives the exact fidelity and extent formulas, followed by
+the Wall-lattice/Minkowski rank argument and a weaker self-contained
+fallback.
 
 ## 1. Qutrit stabilizer alignment
 
@@ -236,7 +246,7 @@ Theorem 2 of *Stabilizer rank bounds for magic-state orbits*
 (arXiv:2605.28586) is
 
 ```text
-|S>^tensor 2=-(i sqrt(3)/2)(omega |sigma_1>-|sigma_2>),          (14)
+|S>^tensor 2=-(i sqrt(3)/2) omega (|sigma_1>-|sigma_2>),         (14)
 ```
 
 with normalized stabilizer states `sigma_1,sigma_2`.  Its coefficient
@@ -247,12 +257,149 @@ bound, while (1) gives the lower bound.  Therefore
 xi(S^tensor(2m))=3^m.                                          (15)
 ```
 
-## 5. A quantitative exact stabilizer-rank corollary
+## 5. Wall's qutrit Clifford lattice and the linear-over-log rank bound
+
+The stronger rank argument starts from a classical all-copy lattice theorem.
+Let `omega=exp(2 pi i/3)`, `O=Z[omega]`, and
+
+```text
+theta=sum_(a in F_3) omega^(a^2)=1+2 omega=i sqrt(3).
+```
+
+For an `r`-dimensional affine coset `A subset F_3^n` and a quadratic
+function `Q:A -> F_3`, Wall defines
+
+```text
+[A;Q]=theta^(n-r) sum_(x in A) omega^(Q(x)) |x>.
+```
+
+Equation (4.1.1) of G. E. Wall, *On the Clifford Collineation, Transform and
+Similarity Groups (IV): An Application to Quadratic Forms*, Nagoya
+Mathematical Journal 21 (1962), 199--222, identifies the first principal
+lattice `Lambda_n^(1)` as the `O`-span of these vectors.  His Theorem
+4.3.1 says that they are precisely its minimal-vector pairs.  The exceptions
+at `p=3,5` concern the second principal lattice, not
+`Lambda_n^(1)`.
+
+Wall's trace squared norm is twice the physical squared complex norm at
+`p=3`.  Every displayed generator has physical squared norm
+
+```text
+|theta|^(2(n-r)) |A|=3^n.
+```
+
+Consequently the rescaled lattice
+
+```text
+M_n=3^(-n/2) Lambda_n^(1)
+```
+
+has physical minimum one.  Comparing with the canonical stabilizer form
+(18) gives the exact identification
+
+```text
+3^(-n/2)[A;Q]=i^(n-r) |sigma_(A,Q)>.                         (W1)
+```
+
+Thus every normalized qutrit stabilizer ray has a phase representative in
+`M_n`.  Although `i` is not in `Z[omega]`, it is not used as a
+`Z[omega]`-scalar and the coefficient ring is not enlarged: `M_n` is a
+real rescaling, the vector on the left of (W1) is itself in `M_n`, and
+its inverse phase is absorbed into the arbitrary complex coefficient of a
+stabilizer decomposition.
+
+### Minkowski Gram determinant
+
+Let `G` be the Gram matrix of `k` complex-linearly independent
+normalized qutrit stabilizer states.  Write `tau_j` for their phase
+representatives from (W1); this rephasing does not change `det(G)` or its
+eigenvalues.  The real
+`2k`-dimensional lattice
+
+```text
+L=sum_j Z[omega] |tau_j>
+```
+
+is a sublattice of `M_n`, hence has minimum at least one.  The coefficient
+lattice `Z[omega]^k` has covolume `(sqrt(3)/2)^k`.  The complex-linear
+map with the stabilizer states as columns has real volume multiplier
+`det(G)`, so, with covolume taken inside the real span of `L`,
+
+```text
+covol(L)=(sqrt(3)/2)^k det(G).
+```
+
+The open unit ball contains no nonzero lattice point.  Minkowski's
+convex-body theorem and `vol(B_(2k))=pi^k/k!` therefore give
+
+```text
+det(G)>=(pi/(2 sqrt(3)))^k/k!.                               (W2)
+```
+
+Since the positive eigenvalues of `G` sum to `k`, AM--GM applied to all
+but the least one gives
+
+```text
+lambda_min(G)>=(pi/(2 sqrt(3)))^k/(a_k k!),                  (W3)
+a_1=1,
+a_k=(k/(k-1))^(k-1)<=e  for k>=2.
+```
+
+### Rank to fidelity
+
+If a normalized state `psi` has exact stabilizer rank `k`, collect the
+independent columns of a minimum decomposition in `A`.  The projector
+`A G^(-1) A^dagger` onto their span gives
+
+```text
+1<=lambda_min(G)^(-1) sum_j |<sigma_j|psi>|^2
+ <=lambda_min(G)^(-1) k F_0(psi).
+```
+
+Together with (W3),
+
+```text
+F_0(psi)>=(pi/(2 sqrt(3)))^k/(k a_k k!).                     (W4)
+```
+
+For `k_m=chi(S^tensor(2m))`, substitute the exact fidelity (1):
+
+```text
+3^m<=k_m a_(k_m) k_m! (2 sqrt(3)/pi)^k_m.                   (W5)
+```
+
+Taking logarithms, using `a_k<=e` and `k!<=k^k`, and treating the two
+cases `k_m>m` and `k_m<=m` pointwise gives
+
+```text
+liminf_(m->infinity) chi(S^tensor(2m)) log(m)/m >= log(3).
+```
+
+Computational-basis postselection, as detailed in the fallback argument
+below, makes the exact ranks nondecreasing in the copy number.  Hence
+
+```text
+chi(S^tensor(t))=Omega(t/log t),
+liminf_(t->infinity) chi(S^tensor(t)) log(t)/t >= log(3)/2.   (W6)
+```
+
+Wall's lattice-minimum theorem is the classical input and is not claimed as
+new. The novelty claim is the combined consequence: use (W1) as the bridge
+from Wall's classical minimum theorem to the Minkowski Gram bound, then
+combine that bound with the exact Strange fidelity to obtain (W6). Neither
+the normalization identity (W1) nor Wall's theorem is presented as a
+standalone new result. A source-by-source derivation and finite cross-checks
+are in
+[`wall_lattice/`](wall_lattice/).
+
+## 6. An elementary fallback exact-rank corollary
 
 The exact fidelity also yields a growing lower bound on the exact qutrit
 stabilizer rank.  This requires a qutrit version of the Gram-matrix argument
 of Mehraban and Tahmasbi (arXiv:2410.24202, Theorem 1.3).  The argument is
-given here rather than assumed, because their paper is written for qubits.
+given here because their paper is written for qubits.  It is independent of
+Wall's theorem and is retained as a self-contained fallback, but it gives
+only the weaker `Omega(log t/log log t)` order.
 
 ### Explicit qutrit Gram bound
 
@@ -378,11 +525,27 @@ makes `L_k+log k<m log 3`; equation (22) therefore proves
 chi(S^tensor(2m))=Omega(log(m)/log log(m)).                    (24)
 ```
 
-This is much weaker than the `Omega(m/log m)` bounds recently proved for
-the qutrit Hadamard and Norrell orbits.  The May 2026 Strange-orbit paper
-explicitly lists an asymptotic lower bound for `S` as open, so (24) appears
-to answer that open direction; a complete historical-priority audit is still
-required before making a priority claim.
+The bound holds through all copy numbers, not just the even subsequence.
+Apply `I tensor <1|` to the last qutrit of any exact stabilizer decomposition
+of `S^tensor(n+1)`.  Every nonzero postselected term is proportional to an
+`n`-qutrit stabilizer state, while
+
+```text
+(I tensor <1|) S^tensor(n+1)=2^(-1/2) S^tensor(n).
+```
+
+Thus `chi(S^tensor(n+1))>=chi(S^tensor(n))`.  Comparison with the largest
+even integer at most `t` gives
+
+```text
+chi(S^tensor(t))=Omega(log(t)/log log(t))                     (25)
+```
+
+as `t` tends to infinity through all positive integers.
+
+This elementary fallback is much weaker than (W6), but it confirms
+dimension-independent Gram separation without invoking Wall's
+minimum-vector theorem.
 
 For normalized approximants `psi` with
 `||psi-S^tensor(2m)||_2<=eta`, the same argument only gives
@@ -391,13 +554,15 @@ For normalized approximants `psi` with
 F_0(psi)<=(3^(-m/2)+eta)^2.
 ```
 
-It yields `chi(psi)>k` when this upper bound is below `b_k/k`.  Because
-`b_k` decreases rapidly, this does not establish a constant-error
-approximate-rank lower bound.
+The stronger inequality (W4) rules out rank at most `k` when this upper
+bound is below
+`(pi/(2 sqrt(3)))^k/(k a_k k!)`.  Since this threshold still tends to
+zero, neither route establishes a constant-error approximate-rank lower
+bound.
 
-## 6. Why the stronger qubit rank theorem cannot be imported
+## 7. Relation to the qubit Barnes--Wall argument
 
-Kalra and Sinha (arXiv:2503.04101v3, accepted in Quantum in 2026) prove a
+Kalra and Sinha (Quantum 10, 2179 (2026); arXiv:2503.04101v3) prove a
 stronger quantitative fidelity-versus-rank theorem for **qubits** using the
 Barnes--Wall lattice.  Their argument depends on the theorem that normalized
 qubit stabilizer states are the minimal vectors of a common Barnes--Wall
@@ -405,19 +570,23 @@ lattice.  Kliuchnikov and Schoennenbeck (arXiv:2404.17677) explicitly note
 that the qutrit analogue lacks the needed tensor-product lattice structure
 and that extending their result to qutrits requires a different approach.
 
-Accordingly, neither the qubit `Omega(m/log m)` consequence nor its
-approximate-rank version is claimed here.  Equations (16)--(24) use the
-self-contained qutrit overlap/support argument above and give only the
-stated `Omega(log m/log log m)` exact-rank bound.
+Wall's principal odd-prime Clifford lattice supplies that different
+all-copy approach; no qutrit tensor-product basis is used in (W1)--(W6).
+The Minkowski step follows the geometric template of Kalra--Sinha, while
+the qutrit lattice identification and exact Strange fidelity are distinct
+inputs.  The constant-error approximate-rank consequence available in the
+qubit setting is not claimed here.
 
 ## Claim boundary
 
 This proves the sharp bound for all qutrit graph stabilizer states (indeed,
 the stronger stabilizer-fidelity statement (1)), exact extent (15), and the
-exact-rank lower bound (24).  It does **not** prove the same Levi-Civita norm
-bound for arbitrary normalized tensors, nor a constant-error approximate
-stabilizer-rank lower bound.  The full all-copy Werner--Holevo/
-hyperdeterminant conjecture remains open.
+all-copy exact-rank lower bound (W6).  It does **not** prove the same
+Levi-Civita norm bound for arbitrary normalized tensors, nor a constant-error
+approximate stabilizer-rank lower bound.  The full all-copy Werner--Holevo/
+hyperdeterminant conjecture remains open.  Wall's minimum theorem is
+classical; the novelty and priority claim are limited to the combination
+stated after (W6) and remain pending external review.
 
 ## Sources
 
@@ -431,20 +600,37 @@ hyperdeterminant conjecture remains open.
 3. S. Mehraban and M. Tahmasbi, *Improved Bounds for Testing Low Stabilizer
    Complexity States*, STOC 2025, especially Theorem 1.3 and Section 4:
    <https://arxiv.org/abs/2410.24202>.
-4. A. R. Kalra and P. Sinha, *Stabilizer Ranks, Barnes Wall Lattices and
-   Magic Monotones*, accepted in Quantum (2026):
-   <https://arxiv.org/abs/2503.04101>.
-5. V. Kliuchnikov and S. Schoennenbeck, *Stabilizer operators and
+4. G. E. Wall, *On the Clifford Collineation, Transform and Similarity
+   Groups (IV): An Application to Quadratic Forms*, Nagoya Math. J. 21
+   (1962), 199--222:
+   <https://doi.org/10.1017/S0027763000023837>.
+5. A. R. Kalra and P. Sinha, *Stabilizer Ranks, Barnes Wall Lattices and
+   Magic Monotones*, Quantum 10, 2179 (2026):
+   <https://quantum-journal.org/papers/q-2026-07-29-2179/>.
+6. V. Kliuchnikov and S. Schoennenbeck, *Stabilizer operators and
    Barnes--Wall lattices*: <https://arxiv.org/abs/2404.17677>.
-6. F. Labib and V. Russo, *Stabilizer rank bounds for magic-state orbits*,
+7. F. Labib and V. Russo, *Stabilizer rank bounds for magic-state orbits*,
    Theorem 2 and the Strange-state open problem:
    <https://arxiv.org/abs/2605.28586>.
-7. E. Hostens, J. Dehaene, and B. De Moor, *Stabilizer states and Clifford
+8. E. Hostens, J. Dehaene, and B. De Moor, *Stabilizer states and Clifford
    operations for systems of arbitrary dimensions and modular arithmetic*,
    Phys. Rev. A 71, 042315 (2005):
    <https://arxiv.org/abs/quant-ph/0408190>.
 
-## Exact finite-block replay
+## Verification and finite-block replay
+
+The default repository command
+
+```bash
+python3 verify_all.py
+```
+
+runs the finite-block checks below and an integrity/metadata audit of the
+archived Wall-lattice outputs. That audit checks the recorded constants,
+fields, and the packaged `n=3` basis hash; it does not rerun PARI's exact
+bounded enumeration or fpylll's proved-SVP calculation. Those exact
+lattice replays are optional, require additional dependencies, and are
+documented in `wall_lattice/certificates/README.md`.
 
 Run
 

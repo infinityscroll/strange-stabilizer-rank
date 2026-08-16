@@ -1,0 +1,101 @@
+{
+  "n": 3,
+  "ray_count": 30240,
+  "target_embedded_norm_sq": 54,
+  "searched_k": [
+    3,
+    4
+  ],
+  "total_random_samples": 104857600,
+  "distinct_ray_combinations": true,
+  "unit_coefficients": true,
+  "short_vector_found": false,
+  "best": {
+    "k": 3,
+    "indices": [
+      15088,
+      1169,
+      21649
+    ],
+    "unit_indices": [
+      4,
+      5,
+      0
+    ],
+    "units_as_a_b": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "exact_embedded_norm_sq": 54,
+    "normalized_physical_norm_sq": 1.0,
+    "exact_sum_a_b": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sample_number": 524288
+  },
+  "elapsed_seconds": 2.072402000427246,
+  "status": "falsification search only; no-short-vector is not a proof"
+}

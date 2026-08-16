@@ -1,0 +1,113 @@
+{
+  "n": 3,
+  "ray_count": 30240,
+  "target_embedded_norm_sq": 54,
+  "searched_k": [
+    5,
+    6
+  ],
+  "total_random_samples": 104857600,
+  "distinct_ray_combinations": true,
+  "unit_coefficients": true,
+  "short_vector_found": false,
+  "best": {
+    "k": 5,
+    "indices": [
+      21499,
+      16211,
+      6906,
+      17210,
+      544
+    ],
+    "unit_indices": [
+      5,
+      3,
+      4,
+      4,
+      1
+    ],
+    "units_as_a_b": [
+      [
+        1,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "exact_embedded_norm_sq": 72,
+    "normalized_physical_norm_sq": 1.3333333333333333,
+    "exact_sum_a_b": [
+      0,
+      0,
+      -2,
+      -1,
+      2,
+      1,
+      1,
+      2,
+      -1,
+      -2,
+      0,
+      0,
+      -1,
+      -2,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      1,
+      2,
+      -1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      -2,
+      -1,
+      0,
+      0,
+      -1,
+      -2
+    ],
+    "sample_number": 27262976
+  },
+  "elapsed_seconds": 2.6660146713256836,
+  "status": "falsification search only; no-short-vector is not a proof"
+}

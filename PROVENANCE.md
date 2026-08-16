@@ -11,7 +11,8 @@ OpenAI Codex agents were used as research, computation, proof-drafting, and
 verification tools under that direction.  They performed literature
 searches, generated and challenged candidate arguments, wrote replay code,
 and prepared initial drafts.  Separate agent contexts adversarially audited
-the Gram-determinant argument and independently implemented key checks.
+the Gram-determinant argument, the identification with Wall's classical
+principal qutrit Clifford lattice, and independently implemented key checks.
 
 The public proof was not selected from an existing project or copied from a
 different Codex session.  Its immediate source problem is the open direction

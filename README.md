@@ -1,8 +1,8 @@
 # Qutrit Strange-state stabilizer rank
 
-[![Exact replay suite](https://github.com/infinityscroll/strange-stabilizer-rank/actions/workflows/verify.yml/badge.svg)](https://github.com/infinityscroll/strange-stabilizer-rank/actions/workflows/verify.yml)
+[![Verification suite](https://github.com/infinityscroll/strange-stabilizer-rank/actions/workflows/verify.yml/badge.svg)](https://github.com/infinityscroll/strange-stabilizer-rank/actions/workflows/verify.yml)
 
-This repository gives a candidate proof of the first quantitative asymptotic
+This repository gives a candidate proof of an apparently first quantitative asymptotic
 lower bound for the exact stabilizer rank of tensor powers of the qutrit
 Strange state
 
@@ -10,27 +10,40 @@ Strange state
 |S> = (|1> - |2>)/sqrt(2).
 ```
 
-For every integer `m >= 1`, the main results are
+For every integer `m >= 1`, the exact even-copy results are
 
 ```text
 F_stab(S^tensor(2m)) = 3^(-m),
-xi(S^tensor(2m))     = 3^m,
-chi(S^tensor(2m))    = Omega(log(m) / log log(m)).
+xi(S^tensor(2m))     = 3^m.
+```
+
+The exact-rank bound holds through all copy numbers:
+
+```text
+chi(S^tensor(t)) = Omega(t / log(t)),
+liminf chi(S^tensor(t)) log(t) / t >= log(3)/2.
 ```
 
 Here `F_stab`, `xi`, and `chi` are stabilizer fidelity, stabilizer extent,
 and exact stabilizer rank.  The fidelity and extent formulas are exact and
-sharp.  The rank statement follows from a new explicit qutrit Gram-matrix
-bound based on affine supports and Eisenstein-integral determinants.
+sharp.  The rank statement identifies phase-adjusted qutrit stabilizer
+states with minimal vectors of G. E. Wall's principal qutrit Clifford
+lattice, then applies Minkowski's theorem to their Gram matrices.
 
 ## Why this appears new
 
 Labib and Russo's May 2026 paper on qutrit magic-state orbits proves
 asymptotic lower bounds for the Hadamard and Norrell states but explicitly
 leaves any asymptotic lower bound for the Strange state as an open direction.
-The result here answers that direction with a weaker but growing
-`Omega(log(m)/log log(m))` bound.  A current literature search found no later
-resolution; see [the priority audit](audits/PRIORITY_AUDIT.md).
+The result here answers that direction with an `Omega(t/log t)` bound,
+matching the order obtained for the Hadamard and Norrell orbits.  Wall's
+1962 all-copy lattice-minimum theorem is a classical input and is fully
+credited.  The new claim is the combined consequence of the exact Strange
+fidelity, the Wall minimum, and the Minkowski rank argument; the
+qutrit-stabilizer normalization is the identification used to connect those
+inputs.  A current literature search found no prior statement of this
+combination; see
+[the priority audit](audits/PRIORITY_AUDIT.md).
 
 This is a candidate priority claim pending external expert review.  It is not
 a claim about approximate stabilizer rank at constant error.
@@ -43,15 +56,25 @@ a claim about approximate stabilizer rank at constant error.
    `F_stab(S^tensor(2m)) = 3^(-m)`.
 3. The known two-term decomposition of `S tensor S` and the fidelity dual
    bound give exact extent `3^m`.
-4. For any independent family of `k` qutrit stabilizer states, a threshold
-   graph either splits into smaller Gram blocks or bounds every affine
-   support.  In the connected case, diagonal support scaling turns the Gram
-   matrix into a positive-definite Hermitian matrix over `Z[omega]`, so its
-   determinant is a positive integer.  The resulting explicit eigenvalue
-   recurrence converts exponentially small fidelity into the stated rank
-   lower bound.
+4. Wall's Theorem 4.3.1 makes the phase-adjusted normalized qutrit
+   stabilizer states the minimum-one vectors of one common all-copy lattice.
+   Minkowski's theorem then gives
+   `det(G) >= (pi/(2 sqrt(3)))^k/k!` for every independent `k`-state Gram
+   matrix.  This converts exponentially small fidelity into the
+   `Omega(t/log t)` rank lower bound.  Computational-basis postselection
+   makes exact stabilizer rank nondecreasing with the number of
+   Strange-state copies, extending the bound and its leading constant to all
+   copy numbers.
+
+The repository also retains a self-contained affine-support/Eisenstein
+argument giving the weaker `Omega(log t/log log t)` bound as an independent
+fallback.
 
 The full proof, constants, and claim boundaries are in [THEOREM.md](THEOREM.md).
+A typeset manuscript is available as
+[output/pdf/strange_stabilizer_rank.pdf](output/pdf/strange_stabilizer_rank.pdf).
+The Wall source mapping and finite lattice certificates are in
+[wall_lattice/](wall_lattice/).
 
 ## Reproduce the checks
 
@@ -72,7 +95,9 @@ The suite includes:
   graphs;
 - all 64,620 independent two-qutrit pairs plus deterministic high-precision
   triple and quadruple samples;
-- a separately implemented recurrence and determinant audit.
+- a separately implemented recurrence and determinant audit;
+- integrity checks for the packaged Wall-lattice construction metadata and
+  archived exact shortest-vector outputs at one, two, and three qutrits.
 
 An additional GPU-only check exhausts all `7,439,040` four-qutrit
 stabilizer rays and recovers the exact `1/9` maximum independently of the
@@ -80,6 +105,13 @@ alignment proof; see [gpu_checks/README.md](gpu_checks/README.md).
 
 These finite checks stress the normalization-sensitive steps.  The
 all-copy claims rest on the analytic proof.
+
+The default `verify_all.py` suite performs integrity and metadata checks on
+the archived lattice outputs, including the packaged `n=3` basis hash; it
+does not independently rerun the PARI enumeration or the fpylll proved-SVP
+calculation. Optional exact replay commands and their additional
+dependencies are documented in
+[wall_lattice/certificates/README.md](wall_lattice/certificates/README.md).
 
 ## Additional consequence
 
@@ -104,6 +136,8 @@ This repository does not prove:
 - [Looi--Griffiths, prime-qudit stabilizer normal forms](https://arxiv.org/abs/1107.1761)
 - [Mehraban--Tahmasbi, rank versus fidelity](https://arxiv.org/abs/2410.24202)
 - [Hostens--Dehaene--De Moor, qudit stabilizer canonical form](https://arxiv.org/abs/quant-ph/0408190)
+- [Wall, principal odd-prime Clifford lattices and their minimal vectors](https://doi.org/10.1017/S0027763000023837)
+- [Kalra--Sinha, the qubit Minkowski rank method](https://quantum-journal.org/papers/q-2026-07-29-2179/)
 - [Kliuchnikov--Schoennenbeck, Barnes--Wall limitation for qutrits](https://arxiv.org/abs/2404.17677)
 
 Research authorship and AI-assistance details are recorded in
