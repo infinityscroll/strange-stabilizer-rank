@@ -1,5 +1,7 @@
 # Qutrit Strange-state stabilizer rank
 
+[![Exact replay suite](https://github.com/infinityscroll/strange-stabilizer-rank/actions/workflows/verify.yml/badge.svg)](https://github.com/infinityscroll/strange-stabilizer-rank/actions/workflows/verify.yml)
+
 This repository gives a candidate proof of the first quantitative asymptotic
 lower bound for the exact stabilizer rank of tensor powers of the qutrit
 Strange state
@@ -72,6 +74,10 @@ The suite includes:
   triple and quadruple samples;
 - a separately implemented recurrence and determinant audit.
 
+An additional GPU-only check exhausts all `7,439,040` four-qutrit
+stabilizer rays and recovers the exact `1/9` maximum independently of the
+alignment proof; see [gpu_checks/README.md](gpu_checks/README.md).
+
 These finite checks stress the normalization-sensitive steps.  The
 all-copy claims rest on the analytic proof.
 
@@ -100,3 +106,5 @@ This repository does not prove:
 - [Hostens--Dehaene--De Moor, qudit stabilizer canonical form](https://arxiv.org/abs/quant-ph/0408190)
 - [Kliuchnikov--Schoennenbeck, Barnes--Wall limitation for qutrits](https://arxiv.org/abs/2404.17677)
 
+Research authorship and AI-assistance details are recorded in
+[PROVENANCE.md](PROVENANCE.md).

@@ -1,0 +1,90 @@
+{
+  "n": 4,
+  "total_stabilizer_rays": 7439040,
+  "exact_max_overlap_squared": "1/9",
+  "global_maximizer_count": 1728,
+  "best_witness": {
+    "k": 2,
+    "pivots": [
+      0,
+      1
+    ],
+    "w": [
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "x0": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "phase_index": 0,
+    "phase_coefficients": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "overlap_squared": "1/9"
+  },
+  "per_support_dimension": [
+    {
+      "k": 0,
+      "linear_subspaces": 1,
+      "affine_supports": 81,
+      "quadratic_phases_per_support": 1,
+      "states": 81,
+      "max_overlap_squared": "1/16",
+      "maximizers_within_k": 16
+    },
+    {
+      "k": 1,
+      "linear_subspaces": 40,
+      "affine_supports": 1080,
+      "quadratic_phases_per_support": 9,
+      "states": 9720,
+      "max_overlap_squared": "1/12",
+      "maximizers_within_k": 168
+    },
+    {
+      "k": 2,
+      "linear_subspaces": 130,
+      "affine_supports": 1170,
+      "quadratic_phases_per_support": 243,
+      "states": 284310,
+      "max_overlap_squared": "1/9",
+      "maximizers_within_k": 108
+    },
+    {
+      "k": 3,
+      "linear_subspaces": 40,
+      "affine_supports": 120,
+      "quadratic_phases_per_support": 19683,
+      "states": 2361960,
+      "max_overlap_squared": "1/9",
+      "maximizers_within_k": 648
+    },
+    {
+      "k": 4,
+      "linear_subspaces": 1,
+      "affine_supports": 1,
+      "quadratic_phases_per_support": 4782969,
+      "states": 4782969,
+      "max_overlap_squared": "1/9",
+      "maximizers_within_k": 972
+    }
+  ],
+  "device": "cuda"
+}

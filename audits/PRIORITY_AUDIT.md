@@ -28,6 +28,14 @@ The searches found the Labib--Russo open problem and related work on qubit
 Barnes--Wall bounds, but no later paper proving an asymptotic Strange-state
 rank lower bound or the exact even-copy fidelity and extent formulas here.
 
+A fresh-crawl repetition on 2026-08-16 searched up to 30 results for each of
+the rank, fidelity, extent, and Gram-matrix formulations.  The only direct
+rank hit remained Labib--Russo.  The nearest post-May papers concern qubit
+Barnes--Wall bounds, bounded-extent tomography, or other qutrit magic
+monotones; none states a Strange-state asymptotic stabilizer-rank lower bound.
+OpenAlex indexed the Labib--Russo preprint with zero citing works on the audit
+date.  This is supporting search evidence, not proof of priority.
+
 ## Closest related results and boundaries
 
 - Mehraban--Tahmasbi, arXiv:2410.24202, proves a dimension-independent
@@ -47,4 +55,3 @@ The documented evidence supports calling the result an apparently new
 answer to the May 2026 open direction.  It does not by itself establish
 historical priority or community acceptance.  Those require circulation to
 domain experts and ordinary peer review.
-
